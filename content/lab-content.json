@@ -1,0 +1,1511 @@
+{
+ "industries": [
+  {
+   "id": "tc",
+   "title": "Telecommunications",
+   "summary": "Mobile and broadband: network operations, degrading cell sites, subscriber churn, call-centre voice of the customer and governed subscriber data.",
+   "business": [
+    "Network",
+    "Consumer",
+    "Every business"
+   ],
+   "accent": "#7D44CF",
+   "codePrefix": "TC-",
+   "tracks": {
+    "no": "Network Operations",
+    "ds": "Data Scientist",
+    "cx": "Customer Experience",
+    "ai": "AI Builder",
+    "gov": "Governance"
+   },
+   "install": {
+    "steps": [
+     {
+      "name": "Telco: cell sites, network KPIs, subscribers, bills, tickets",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Telco: call transcripts written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Telco: bill PDFs",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Telco: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "demo": "generate/05_demo.sql",
+    "minutes": 1.3,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 26 s, AI transcripts 27 s, bill PDFs 16 s, grants 3 s"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Network",
+        "detail": "400 cell sites, 288,000 hourly KPIs, 36 outages",
+        "modules": [
+         "TC-C0",
+         "TC-NO1"
+        ]
+       },
+       {
+        "name": "Subscribers",
+        "detail": "20,000 synthetic customers, usage, bills, tickets",
+        "modules": [
+         "TC-C0",
+         "TC-DS1"
+        ]
+       },
+       {
+        "name": "Calls and bills",
+        "detail": "AI-written transcripts, bill PDFs",
+        "modules": [
+         "TC-CX1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "Signals in KPIs and conversations",
+      "items": [
+       {
+        "name": "Site alerts",
+        "detail": "dropped calls climbing against each site's own baseline",
+        "modules": [
+         "TC-NO1"
+        ]
+       },
+       {
+        "name": "Call insights",
+        "detail": "sentiment, reason, leaving and vulnerability per call",
+        "modules": [
+         "TC-CX1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition, one score",
+      "items": [
+       {
+        "name": "Network semantic view",
+        "detail": "dropped calls, availability, outages by region",
+        "modules": [
+         "TC-NO1"
+        ]
+       },
+       {
+        "name": "Churn scores",
+        "detail": "a model scores who is about to leave",
+        "modules": [
+         "TC-DS1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for network and retention teams",
+      "items": [
+       {
+        "name": "Network assistant agent",
+        "detail": "network questions and site health in plain English",
+        "modules": [
+         "TC-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Subscriber data protected by role",
+     "icon": "ShieldCheck",
+     "detail": "contact details and birthdays masked, consent respected for marketing",
+     "modules": [
+      "TC-GOV1"
+     ]
+    },
+    "intro": "Brightwave Telecom's network, subscribers and customer conversations are generated in the account at install, then every persona works from one governed copy: network operations, data scientists, customer experience, AI builders and governance.",
+    "points": [
+     {
+      "title": "The network and the customer in one place",
+      "body": "Cell-site KPIs join to subscribers on their home site, so a dropped call is linked to the customer who might leave."
+     },
+     {
+      "title": "Catch the outage before it happens",
+      "body": "Hourly KPIs show sites degrading days before they fail, so engineers can be sent before customers notice."
+     },
+     {
+      "title": "Conversations are just more data",
+      "body": "Call transcripts and bill PDFs sit beside the tables and are read with AI SQL, not exported to another tool."
+     },
+     {
+      "title": "One definition of network health",
+      "body": "The semantic view defines dropped calls, availability and outages once for Analyst, agents and dashboards."
+     },
+     {
+      "title": "Subscriber data is protected where it lives",
+      "body": "Contact details and birthdays are masked by role, and marketing only sees customers who consented."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Network operations",
+      "detail": "cell sites about to fail"
+     },
+     {
+      "name": "Customer experience",
+      "detail": "what customers say on calls"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "customers about to leave"
+     },
+     {
+      "name": "Governance",
+      "detail": "subscriber data and consent"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Network",
+      "detail": "cell sites, hourly KPIs, outages",
+      "modules": [
+       "TC-C0",
+       "TC-NO1"
+      ]
+     },
+     {
+      "name": "Subscribers",
+      "detail": "plans, usage, bills",
+      "modules": [
+       "TC-C0",
+       "TC-DS1"
+      ]
+     },
+     {
+      "name": "Calls and bills",
+      "detail": "call transcripts, chats and bill PDFs",
+      "modules": [
+       "TC-CX1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Network assistant agent",
+       "detail": "answers about site health and outages",
+       "modules": [
+        "TC-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "TC-C0",
+        "TC-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Site alerts",
+       "detail": "each site against its own last 7 days",
+       "modules": [
+        "TC-NO1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "sentiment, reason and intent to leave from calls",
+       "modules": [
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Churn model",
+       "detail": "customers likely to give notice",
+       "modules": [
+        "TC-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "TC-NO1",
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "TC-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Telco tables",
+       "detail": "sites, KPIs, outages, subscribers, tickets",
+       "modules": [
+        "TC-C0"
+       ]
+      },
+      {
+       "name": "Transcripts and bills",
+       "detail": "text and documents in the account",
+       "modules": [
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "site alerts and call insights",
+       "modules": [
+        "TC-NO1",
+        "TC-CX1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask subscriber contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+       "TC-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "marketing only for those who opted in",
+      "modules": [
+       "TC-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partners and regulators",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Network Operations": {
+     "blurb": "Spot the cell sites that are about to fail from their own KPIs, and give the business one definition of network health.",
+     "modules": [
+      "TC-C0",
+      "TC-NO1"
+     ]
+    },
+    "Data Scientist": {
+     "blurb": "Find the subscribers about to leave, and show the mix of poor coverage and price rises that gives them away.",
+     "modules": [
+      "TC-C0",
+      "TC-DS1"
+     ]
+    },
+    "Customer Experience": {
+     "blurb": "Read every call for sentiment, reason, intent to leave and vulnerability, and check disputed bills with AI.",
+     "modules": [
+      "TC-C0",
+      "TC-CX1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a network assistant that answers network questions and reports on any cell site, on the same governed data.",
+     "modules": [
+      "TC-C0",
+      "TC-NO1",
+      "TC-AI1"
+     ]
+    },
+    "Governance": {
+     "blurb": "Let analysts work with subscriber data without seeing personal details, and prove marketing only reaches customers who consented.",
+     "modules": [
+      "TC-C0",
+      "TC-GOV1"
+     ]
+    }
+   },
+   "useCases": [
+    "tc-prevent-outages",
+    "tc-stop-churn",
+    "tc-voice-of-customer"
+   ],
+   "ui": {
+    "appTitle": "Telecommunications Lab Companion",
+    "eyebrow": "Hands-on lab · Telecommunications",
+    "welcome": {
+     "headline": "What if the network and every subscriber could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: early warning on degrading cell sites, a model for subscribers about to leave and call-centre voice of the customer read by AI.",
+      "Everything runs in your own Snowflake account on synthetic network and subscriber data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Fix the network first",
+      "text": "Rank the cell sites degrading fastest and see which subscribers they affect."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI hear the customer",
+      "text": "Every call becomes sentiment, reason, intent to leave and vulnerability with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a network assistant that answers network questions and reports on any cell site."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Personal details are masked by role, and marketing reaches only subscribers who consented."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Network Operations",
+       "modules": "TC-NO1",
+       "label": "What you'll do:",
+       "text": "Spot the cell sites that are about to fail from their own KPIs, and give the business one definition of network health."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "TC-DS1",
+       "label": "What you'll do:",
+       "text": "Find the subscribers about to leave, and show the mix of poor coverage and price rises that gives them away."
+      },
+      {
+       "name": "Customer Experience",
+       "modules": "TC-CX1",
+       "label": "What you'll do:",
+       "text": "Read every call for sentiment, reason, intent to leave and vulnerability, and check disputed bills with AI."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "TC-NO1, TC-AI1",
+       "label": "What you'll do:",
+       "text": "Build a network assistant that answers network questions and reports on any cell site, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "TC-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with subscriber data without seeing personal details, and prove marketing only reaches customers who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with TC-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your network",
+    "pathwayIntro": "Start with TC-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "telco",
+       "name": "Telco",
+       "business": "Every business",
+       "schema": "AIHOL.TELCO",
+       "summary": "10 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "TC_CELL_SITES",
+         "grain": "one row per cell site",
+         "rows": 400
+        },
+        {
+         "name": "TC_NETWORK_KPIS",
+         "grain": "one row per site per hour, November 2026",
+         "rows": 288000
+        },
+        {
+         "name": "TC_OUTAGES",
+         "grain": "one row per site outage",
+         "rows": 36
+        },
+        {
+         "name": "TC_PLANS",
+         "grain": "one row per plan",
+         "rows": 8
+        },
+        {
+         "name": "TC_SUBSCRIBERS",
+         "grain": "one row per subscriber",
+         "rows": 20000
+        },
+        {
+         "name": "TC_USAGE_MONTHLY",
+         "grain": "one row per subscriber per month",
+         "rows": 100000
+        },
+        {
+         "name": "TC_BILLS",
+         "grain": "one row per subscriber per month",
+         "rows": 100000
+        },
+        {
+         "name": "TC_SUPPORT_TICKETS",
+         "grain": "one row per support ticket",
+         "rows": 12857
+        },
+        {
+         "name": "TC_CALL_TRANSCRIPTS",
+         "grain": "one row per call or chat (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "TC_BILL_PDFS",
+         "grain": "one PDF per sampled October bill",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "TC-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "Brightwave Telecom on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: network early warning, the subscriber mix driving churn, and the governance gate on every campaign.",
+    "leader": {
+     "headline": "See a network, subscriber and customer tour in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of degrading cell sites, the subscribers most likely to leave and what the call centre is hearing. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One operator's vital signs",
+      "story": [
+       "Network, commercial and customer teams each tracked different numbers on different systems.",
+       "Now one definition of subscriber count, churn and revenue sits under every report and every AI answer."
+      ],
+      "sql": "SELECT SUBSCRIBER_COUNT, CHURN_RATE_PCT, OUTAGES_NOV, AVG_MONTHLY_BILL_GBP FROM AIHOL_DEMO.TC.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "SUBSCRIBER_COUNT",
+         "label": "Subscribers",
+         "format": "number"
+        },
+        {
+         "column": "CHURN_RATE_PCT",
+         "label": "Churn rate",
+         "format": "percent"
+        },
+        {
+         "column": "OUTAGES_NOV",
+         "label": "Outages this month",
+         "format": "number"
+        },
+        {
+         "column": "AVG_MONTHLY_BILL_GBP",
+         "label": "Avg monthly bill",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "TC-C0"
+      ],
+      "outcome": "The executive dashboard starts from one number, not a debate about whose figure is right."
+     },
+     {
+      "id": "network-regions",
+      "title": "Where calls are dropping",
+      "story": [
+       "Regional managers waited days for a cut of dropped calls by region.",
+       "Anyone can ask in plain English and get the answer from the governed network definition."
+      ],
+      "sql": "SELECT REGION, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_DROPPED_BY_REGION ORDER BY AVG_DROPPED_CALL_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "REGION",
+       "y": "AVG_DROPPED_CALL_RATE",
+       "label": "Average dropped-call rate by region, November 2026",
+       "format": "percent"
+      },
+      "took": [
+       "TC-C0",
+       "TC-NO1"
+      ],
+      "outcome": "Network investment decisions are made on the whole picture, not one region's self-report."
+     },
+     {
+      "id": "signal-buildup",
+      "title": "The 72-hour warning before an outage",
+      "story": [
+       "By the time a cell site failed, engineers had no time to act — the outage was already live.",
+       "The lab's alerts track each site against its own history and flag a drift 72 hours ahead.",
+       "Degrading sites show a rising dropped-call rate that stable sites never show."
+      ],
+      "sql": "SELECT KPI_DAY, SITE_TYPE, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_SIGNAL_BUILDUP ORDER BY KPI_DAY, SITE_TYPE",
+      "view": {
+       "type": "line",
+       "x": "KPI_DAY",
+       "y": "AVG_DROPPED_CALL_RATE",
+       "series": "SITE_TYPE",
+       "label": "Daily average dropped-call rate",
+       "format": "percent"
+      },
+      "took": [
+       "TC-NO1"
+      ],
+      "outcome": "Field teams are dispatched before customers notice, not after the complaints come in."
+     },
+     {
+      "id": "churn-mix",
+      "title": "The mix that really drives churn",
+      "story": [
+       "Poor coverage and the July price rise each raised churn on their own.",
+       "The lab's model found that together they are five times more dangerous than either alone.",
+       "That tells retention exactly who to call first — before the contract ends."
+      ],
+      "sql": "SELECT SEGMENT, CHURN_RATE FROM AIHOL_DEMO.TC.DEMO_CHURN_MIX ORDER BY CHURN_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "CHURN_RATE",
+       "label": "Share of subscribers who gave notice, by risk segment",
+       "format": "percent"
+      },
+      "took": [
+       "TC-DS1"
+      ],
+      "outcome": "Retention offers go to the subscribers most at risk, not the loudest ticket raisers."
+     },
+     {
+      "id": "billing-impact",
+      "title": "The price rise in the revenue",
+      "story": [
+       "Finance could not see the revenue impact of the July price rise until weeks after the month close.",
+       "Every bill now flows into one billing table and is visible the same day."
+      ],
+      "sql": "SELECT MONTH, TOTAL_REVENUE_GBP FROM AIHOL_DEMO.TC.DEMO_BILLING_TREND ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "TOTAL_REVENUE_GBP",
+       "label": "Monthly subscriber revenue",
+       "format": "gbp"
+      },
+      "took": [
+       "TC-C0",
+       "TC-DS1"
+      ],
+      "outcome": "The commercial team sees the billing impact of any change before the month is out."
+     },
+     {
+      "id": "call-reasons",
+      "title": "What the call centre is really hearing",
+      "story": [
+       "Call-centre teams logged tickets by category, but no one read the actual transcripts at scale.",
+       "AI SQL scores every call for sentiment, reason and intent to leave in one query."
+      ],
+      "sql": "SELECT CATEGORY, TICKET_COUNT FROM AIHOL_DEMO.TC.DEMO_TICKET_REASONS ORDER BY TICKET_COUNT DESC",
+      "view": {
+       "type": "bar",
+       "x": "CATEGORY",
+       "y": "TICKET_COUNT",
+       "label": "Support tickets by category",
+       "format": "number"
+      },
+      "took": [
+       "TC-CX1"
+      ],
+      "outcome": "The CX team acts on every conversation, not just the ones that reached an escalation."
+     },
+     {
+      "id": "consent-gate",
+      "title": "Only reach customers who said yes",
+      "story": [
+       "Marketing campaigns sometimes included customers who had withheld consent, creating regulatory risk.",
+       "A row access policy on the governed subscriber table means only consenting customers are ever visible outside the admin role."
+      ],
+      "sql": "SELECT PRODUCT, TOTAL_SUBSCRIBERS, CONSENTED, CONSENTED_PCT FROM AIHOL_DEMO.TC.DEMO_CONSENT_GATE",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "PRODUCT",
+         "label": "Product",
+         "format": "text"
+        },
+        {
+         "column": "TOTAL_SUBSCRIBERS",
+         "label": "Total subscribers",
+         "format": "number"
+        },
+        {
+         "column": "CONSENTED",
+         "label": "Consented",
+         "format": "number"
+        },
+        {
+         "column": "CONSENTED_PCT",
+         "label": "Consent rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "TC-GOV1"
+      ],
+      "outcome": "No campaign ever reaches a subscriber who said no — the policy, not a process, enforces it."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "TC-C0",
+   "title": "Tour the telco data estate",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The telco data is generated in this account at install (`AIHOL.TELCO`)",
+   "optional": "",
+   "question": "What does a mobile and broadband operator know about its network and its customers, and where does it live?",
+   "build": [
+    "A one-page picture of Brightwave Telecom's data: cell sites, hourly network KPIs, outages, subscribers, bills, tickets and call transcripts",
+    "Subscribers, revenue and churn by product, and outages by region"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the operator holds",
+     "body": "**Tip:** Brightwave Telecom is an invented operator and every subscriber is synthetic. Emails use reserved example domains and phone numbers are reserved for drama, so none belongs to a real person.",
+     "where": "",
+     "prompt": "Describe the telco data in AIHOL.TELCO: TC_CELL_SITES, TC_NETWORK_KPIS, TC_OUTAGES, TC_PLANS, TC_SUBSCRIBERS, TC_USAGE_MONTHLY, TC_BILLS, TC_SUPPORT_TICKETS and TC_CALL_TRANSCRIPTS, plus the bill PDFs on stage @AIHOL.TELCO.TC_BILL_PDFS. Give row counts, the key columns and how the tables join (SITE_ID, SUBSCRIBER_ID, PLAN_ID, TICKET_ID). Don't ask which database to use.",
+     "sql": "",
+     "expect": "400 cell sites, 288,000 hourly KPI rows, 36 outages, 8 plans, 20,000 subscribers, 100,000 usage and 100,000 bill rows, 12,857 tickets, 400 transcripts and 100 bill PDFs",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See where customers are leaving",
+     "body": "",
+     "where": "",
+     "prompt": "Using AIHOL.TELCO.TC_SUBSCRIBERS, show subscribers, monthly revenue in pounds (MONTHLY_FEE_GBP plus PRICE_RISE_GBP), the number who gave notice in November 2026 (CHURNED) and the churn rate, by PRODUCT. Then, from TC_OUTAGES joined to TC_CELL_SITES on SITE_ID, show outages and customers affected by REGION. Sort each by the largest first.",
+     "sql": "",
+     "expect": "Mobile is the biggest base (12,053 subscribers, 12.1% churn); London and the South East had the most outages (7 each)",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "tc",
+   "sqlPath": "industries/tc/core/C0_tour.sql",
+   "sql": "-- TC-C0 answer key: the Brightwave Telecom data estate in one look\nSELECT 'TC_CELL_SITES' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.TELCO.TC_CELL_SITES\nUNION ALL SELECT 'TC_NETWORK_KPIS', COUNT(*) FROM AIHOL.TELCO.TC_NETWORK_KPIS\nUNION ALL SELECT 'TC_OUTAGES', COUNT(*) FROM AIHOL.TELCO.TC_OUTAGES\nUNION ALL SELECT 'TC_PLANS', COUNT(*) FROM AIHOL.TELCO.TC_PLANS\nUNION ALL SELECT 'TC_SUBSCRIBERS', COUNT(*) FROM AIHOL.TELCO.TC_SUBSCRIBERS\nUNION ALL SELECT 'TC_USAGE_MONTHLY', COUNT(*) FROM AIHOL.TELCO.TC_USAGE_MONTHLY\nUNION ALL SELECT 'TC_BILLS', COUNT(*) FROM AIHOL.TELCO.TC_BILLS\nUNION ALL SELECT 'TC_SUPPORT_TICKETS', COUNT(*) FROM AIHOL.TELCO.TC_SUPPORT_TICKETS\nUNION ALL SELECT 'TC_CALL_TRANSCRIPTS', COUNT(*) FROM AIHOL.TELCO.TC_CALL_TRANSCRIPTS;\n\n-- Subscribers, monthly revenue and November churn by product\nSELECT s.PRODUCT, COUNT(*) AS SUBSCRIBERS, ROUND(SUM(s.MONTHLY_FEE_GBP + s.PRICE_RISE_GBP)) AS MONTHLY_REVENUE_GBP,\n       COUNT_IF(s.CHURNED) AS GAVE_NOTICE_NOV, ROUND(AVG(IFF(s.CHURNED, 1, 0)) * 100, 1) AS CHURN_PCT\n  FROM AIHOL.TELCO.TC_SUBSCRIBERS s\n GROUP BY 1 ORDER BY SUBSCRIBERS DESC;\n\n-- Outages by region in November 2026\nSELECT c.REGION, COUNT(*) AS OUTAGES, SUM(o.CUSTOMERS_AFFECTED) AS CUSTOMERS_AFFECTED\n  FROM AIHOL.TELCO.TC_OUTAGES o JOIN AIHOL.TELCO.TC_CELL_SITES c USING (SITE_ID)\n GROUP BY 1 ORDER BY OUTAGES DESC;\n"
+  },
+  {
+   "code": "TC-NO1",
+   "title": "Find the cell sites about to fail",
+   "persona": "Network Operations",
+   "minutes": 35,
+   "prerequisites": "TC-C0",
+   "optional": "",
+   "question": "Which cell sites are degrading towards an outage, and how much warning do their KPIs give us?",
+   "build": [
+    "Table `ANALYTICS.TC_SITE_ALERTS`: every site-hour whose dropped-call rate is far above that site's own last 7 days",
+    "A measure of how many outages the alerts warned about, and how early",
+    "Semantic view `ANALYTICS.TC_NETWORK_SV`: dropped calls, throughput, availability and outages by region, technology, vendor and day"
+   ],
+   "steps": [
+    {
+     "title": "Flag the sites that are drifting",
+     "body": "**Tip:** comparing each site with its own history matters. Some sites always drop more calls because of poor coverage, and a single threshold would flag them all the time.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TC_SITE_ALERTS from AIHOL.TELCO.TC_NETWORK_KPIS. For each SITE_ID and HOUR_TS, work out the average and standard deviation of DROPPED_CALL_RATE_PCT over that site's previous 168 hours (not including the current hour). Keep only hours with at least 24 hours of history where DROPPED_CALL_RATE_PCT is more than 3 standard deviations above that average. Columns: SITE_ID, HOUR_TS, DROPPED_CALL_RATE_PCT, BASELINE_PCT and Z_SCORE. Then show the number of alert hours and distinct sites. Don't ask which source to use.",
+     "sql": "",
+     "expect": "1,052 alert hours across 24 sites",
+     "checkId": "tc_no1_alerts",
+     "pasteInto": ""
+    },
+    {
+     "title": "Measure the warning",
+     "body": "**Important:** sudden failures such as power loss give no warning in the KPIs. Those need a different signal, such as power alarms.",
+     "where": "",
+     "prompt": "Join AIHOL.TELCO.TC_OUTAGES to AIHOL.ANALYTICS.TC_SITE_ALERTS on SITE_ID, counting alerts in the 72 hours before each outage's STARTED_AT. Show how many of the outages had at least one alert, the median hours between the first alert and the outage, and the same counts by CAUSE.",
+     "sql": "",
+     "expect": "24 of 36 outages warned, a median of 66.5 hours ahead; every radio unit, backhaul and overheating outage warned, none of the 12 mains power or fibre cut outages",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Define network health once",
+     "body": "",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.TC_NETWORK_SV over AIHOL.TELCO: logical tables kpis (TC_NETWORK_KPIS, key SITE_ID and HOUR_TS), sites (TC_CELL_SITES, key SITE_ID) and outages (TC_OUTAGES, key OUTAGE_ID), with kpis and outages both joined to sites on SITE_ID. Dimensions: sites.site_id, sites.region, sites.technology, sites.vendor, sites.site_type, kpis.kpi_day (date of HOUR_TS), outages.cause, outages.outage_day (date of STARTED_AT). Metrics: kpis.avg_dropped_call_rate (average DROPPED_CALL_RATE_PCT), kpis.avg_throughput_mbps, kpis.avg_latency_ms, kpis.avg_availability_pct, kpis.call_attempts (sum), outages.outage_count (count of OUTAGE_ID) and outages.total_customers_affected (sum of CUSTOMERS_AFFECTED). Add synonyms such as DCR for dropped call rate. Don't ask which source to use.",
+     "sql": "",
+     "expect": "the semantic view created, with 3 tables, 8 dimensions and 7 metrics",
+     "checkId": "tc_no1_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it a question",
+     "body": "**Tip:** TC-AI1's network assistant answers from this same definition, so its numbers match yours.",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.TC_NETWORK_SV, what were the average dropped-call rate and availability by region in November 2026, highest dropped-call rate first?",
+     "sql": "",
+     "expect": "10 regions, North East highest at 1.36% and Northern Ireland lowest at 1.15%",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tc",
+   "track": "Network Operations",
+   "sqlPath": "industries/tc/modules/tc-no1_degrading_sites/tc-no1.sql",
+   "sql": "-- TC-NO1 answer key\n-- 1. Flag every site-hour whose dropped-call rate is well above that site's own last 7 days\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TC_SITE_ALERTS AS\nWITH b AS (\n    SELECT SITE_ID, HOUR_TS, DROPPED_CALL_RATE_PCT,\n           AVG(DROPPED_CALL_RATE_PCT)    OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS BASELINE_PCT,\n           STDDEV(DROPPED_CALL_RATE_PCT) OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS BASELINE_SD,\n           COUNT(DROPPED_CALL_RATE_PCT)  OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS HISTORY_HOURS\n      FROM AIHOL.TELCO.TC_NETWORK_KPIS\n)\nSELECT SITE_ID, HOUR_TS, DROPPED_CALL_RATE_PCT, ROUND(BASELINE_PCT, 2) AS BASELINE_PCT,\n       ROUND((DROPPED_CALL_RATE_PCT - BASELINE_PCT) / NULLIF(BASELINE_SD, 0), 1) AS Z_SCORE\n  FROM b\n WHERE HISTORY_HOURS >= 24 AND DROPPED_CALL_RATE_PCT > BASELINE_PCT + 3 * BASELINE_SD;\n\nSELECT COUNT(*) AS ALERT_HOURS, COUNT(DISTINCT SITE_ID) AS SITES FROM AIHOL.ANALYTICS.TC_SITE_ALERTS;\n\n-- 2. Which outages did the alerts warn about, and how early?\nSELECT COUNT(*) AS OUTAGES,\n       COUNT_IF(FIRST_ALERT IS NOT NULL) AS WARNED,\n       MEDIAN(DATEDIFF(hour, FIRST_ALERT, STARTED_AT)) AS MEDIAN_HOURS_OF_WARNING\n  FROM (SELECT o.OUTAGE_ID, o.STARTED_AT, MIN(a.HOUR_TS) AS FIRST_ALERT\n          FROM AIHOL.TELCO.TC_OUTAGES o\n          LEFT JOIN AIHOL.ANALYTICS.TC_SITE_ALERTS a\n            ON a.SITE_ID = o.SITE_ID AND a.HOUR_TS BETWEEN DATEADD(hour, -72, o.STARTED_AT) AND o.STARTED_AT\n         GROUP BY 1, 2);\n\nSELECT o.CAUSE, COUNT(*) AS OUTAGES, COUNT_IF(a.SITE_ID IS NOT NULL) AS WARNED\n  FROM AIHOL.TELCO.TC_OUTAGES o\n  LEFT JOIN (SELECT DISTINCT SITE_ID FROM AIHOL.ANALYTICS.TC_SITE_ALERTS) a USING (SITE_ID)\n GROUP BY 1 ORDER BY 2 DESC;\n\n-- 3. One definition of network health for Analyst and agents\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.TC_NETWORK_SV\n  TABLES (\n    kpis AS AIHOL.TELCO.TC_NETWORK_KPIS PRIMARY KEY (SITE_ID, HOUR_TS) WITH SYNONYMS = ('network performance', 'hourly KPIs') COMMENT = 'One row per cell site per hour, November 2026',\n    sites AS AIHOL.TELCO.TC_CELL_SITES PRIMARY KEY (SITE_ID) WITH SYNONYMS = ('cell sites', 'masts', 'cells') COMMENT = 'One row per cell site',\n    outages AS AIHOL.TELCO.TC_OUTAGES PRIMARY KEY (OUTAGE_ID) WITH SYNONYMS = ('incidents', 'site outages') COMMENT = 'One row per site outage'\n  )\n  RELATIONSHIPS (\n    kpi_site AS kpis (SITE_ID) REFERENCES sites,\n    outage_site AS outages (SITE_ID) REFERENCES sites\n  )\n  FACTS (\n    kpis.dropped_call_rate_pct AS DROPPED_CALL_RATE_PCT,\n    kpis.dl_throughput_mbps AS DL_THROUGHPUT_MBPS\n  )\n  DIMENSIONS (\n    sites.site_id AS SITE_ID, sites.region AS REGION, sites.technology AS TECHNOLOGY, sites.vendor AS VENDOR, sites.site_type AS SITE_TYPE,\n    kpis.kpi_day AS HOUR_TS::DATE WITH SYNONYMS = ('date', 'day'),\n    outages.cause AS CAUSE, outages.outage_day AS STARTED_AT::DATE\n  )\n  METRICS (\n    kpis.avg_dropped_call_rate AS AVG(DROPPED_CALL_RATE_PCT) WITH SYNONYMS = ('dropped call rate', 'DCR', 'call drops'),\n    kpis.avg_throughput_mbps AS AVG(DL_THROUGHPUT_MBPS) WITH SYNONYMS = ('download speed', 'throughput'),\n    kpis.avg_latency_ms AS AVG(LATENCY_MS) WITH SYNONYMS = ('latency'),\n    kpis.avg_availability_pct AS AVG(AVAILABILITY_PCT) WITH SYNONYMS = ('availability', 'uptime'),\n    kpis.call_attempts AS SUM(CALL_ATTEMPTS),\n    outages.outage_count AS COUNT(OUTAGE_ID) WITH SYNONYMS = ('number of outages'),\n    outages.total_customers_affected AS SUM(CUSTOMERS_AFFECTED) WITH SYNONYMS = ('customers affected')\n  )\n  COMMENT = 'Brightwave network health: one definition of dropped calls, throughput, availability and outages (TC-NO1)';\n\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.TC_NETWORK_SV DIMENSIONS sites.region METRICS kpis.avg_dropped_call_rate, kpis.avg_availability_pct)\n ORDER BY AVG_DROPPED_CALL_RATE DESC;\n"
+  },
+  {
+   "code": "TC-DS1",
+   "title": "Find the customers about to leave",
+   "persona": "Data Scientist",
+   "minutes": 35,
+   "prerequisites": "TC-C0",
+   "optional": "",
+   "question": "Which subscribers are about to leave, and what gives them away, so the retention team can call them first?",
+   "build": [
+    "Table `ML.TC_SUBSCRIBER_FEATURES`: each subscriber's plan, usage, dropped calls, price rise and tickets up to 1 November 2026, and whether they then gave notice",
+    "Classification model `ML.TC_CHURN_MODEL`, trained in SQL",
+    "Table `ML.TC_CHURN_SCORES`: a churn probability for every subscriber"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.TC_SUBSCRIBER_FEATURES with one row per SUBSCRIBER_ID from AIHOL.TELCO.TC_SUBSCRIBERS: PRODUCT, PLAN_ID, MONTHLY_FEE_GBP, TENURE_DAYS (JOINED_ON to 1 November 2026), MONTHS_TO_CONTRACT_END (1 November 2026 to CONTRACT_END), PRICE_RISE_GBP, MARKETING_CONSENT and CHURNED. Add from TC_USAGE_MONTHLY the monthly averages AVG_DROPPED_CALLS, AVG_DATA_GB (MOBILE_DATA_GB) and AVG_CALL_MINUTES, and from TC_SUPPORT_TICKETS TICKETS_BEFORE (tickets opened before 1 November 2026, 0 if none). Don't ask which source to use.",
+     "sql": "",
+     "expect": "20,000 subscribers, 2,306 of them churned (about 1 in 9)",
+     "checkId": "tc_ds1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train the model",
+     "body": "**Tip:** the pattern is a mix of two features, so no single importance shows it. The next step finds it.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.TC_CHURN_MODEL on AIHOL.ML.TC_SUBSCRIBER_FEATURES with target CHURNED, using PRODUCT, PLAN_ID, MONTHLY_FEE_GBP, TENURE_DAYS, MONTHS_TO_CONTRACT_END, PRICE_RISE_GBP, AVG_DROPPED_CALLS, AVG_DATA_GB, AVG_CALL_MINUTES and TICKETS_BEFORE. Then show its global evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "the model trained with an AUC around 0.72; dropped calls and the price rise are in the top features, but neither tells the whole story on its own",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score every subscriber and find the mix",
+     "body": "**Important:** only contact subscribers with MARKETING_CONSENT = TRUE. TC-GOV1 shows how to enforce that.",
+     "where": "",
+     "prompt": "Create AIHOL.ML.TC_CHURN_SCORES with SUBSCRIBER_ID, PRODUCT, PRICE_RISE_GBP, AVG_DROPPED_CALLS, MARKETING_CONSENT and CHURN_PROBABILITY (the probability of TRUE) from AIHOL.ML.TC_CHURN_MODEL for every subscriber in TC_SUBSCRIBER_FEATURES. Then compare the average CHURN_PROBABILITY for subscribers with and without poor coverage (AVG_DROPPED_CALLS of 4 or more) and with and without a price rise (PRICE_RISE_GBP above 0), and show the 20 most likely to leave who gave marketing consent.",
+     "sql": "",
+     "expect": "a score for every subscriber. Poor coverage plus a price rise scores 0.46, against 0.13 for poor coverage alone, 0.12 for a price rise alone and 0.06 for neither",
+     "checkId": "tc_ds1_scored",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tc",
+   "track": "Data Scientist",
+   "sqlPath": "industries/tc/modules/tc-ds1_churn_risk/tc-ds1.sql",
+   "sql": "-- TC-DS1 answer key: who gave notice in November 2026, from what we knew on 1 November\nCREATE OR REPLACE TABLE AIHOL.ML.TC_SUBSCRIBER_FEATURES AS\nWITH u AS (\n    SELECT SUBSCRIBER_ID, AVG(DROPPED_CALLS) AS AVG_DROPPED_CALLS, AVG(MOBILE_DATA_GB) AS AVG_DATA_GB,\n           AVG(CALL_MINUTES) AS AVG_CALL_MINUTES\n      FROM AIHOL.TELCO.TC_USAGE_MONTHLY GROUP BY 1\n),\nt AS (\n    SELECT SUBSCRIBER_ID, COUNT(*) AS TICKETS_BEFORE\n      FROM AIHOL.TELCO.TC_SUPPORT_TICKETS WHERE OPENED_AT < '2026-11-01' GROUP BY 1\n)\nSELECT s.SUBSCRIBER_ID, s.PRODUCT, s.PLAN_ID, s.MONTHLY_FEE_GBP,\n       DATEDIFF(day, s.JOINED_ON, '2026-11-01') AS TENURE_DAYS,\n       DATEDIFF(month, '2026-11-01', s.CONTRACT_END) AS MONTHS_TO_CONTRACT_END,\n       s.PRICE_RISE_GBP,\n       ROUND(u.AVG_DROPPED_CALLS, 2) AS AVG_DROPPED_CALLS, ROUND(u.AVG_DATA_GB, 1) AS AVG_DATA_GB,\n       ROUND(u.AVG_CALL_MINUTES) AS AVG_CALL_MINUTES,\n       COALESCE(t.TICKETS_BEFORE, 0) AS TICKETS_BEFORE,\n       s.MARKETING_CONSENT, s.CHURNED\n  FROM AIHOL.TELCO.TC_SUBSCRIBERS s\n  JOIN u USING (SUBSCRIBER_ID)\n  LEFT JOIN t USING (SUBSCRIBER_ID);\n\nSELECT COUNT(*) AS SUBSCRIBERS, COUNT_IF(CHURNED) AS CHURNED FROM AIHOL.ML.TC_SUBSCRIBER_FEATURES;\n\n-- Train in SQL with a classification model, then score every subscriber\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.TC_CHURN_MODEL(\n    INPUT_DATA => SYSTEM$QUERY_REFERENCE('SELECT PRODUCT, PLAN_ID, MONTHLY_FEE_GBP, TENURE_DAYS, MONTHS_TO_CONTRACT_END, PRICE_RISE_GBP, AVG_DROPPED_CALLS, AVG_DATA_GB, AVG_CALL_MINUTES, TICKETS_BEFORE, CHURNED FROM AIHOL.ML.TC_SUBSCRIBER_FEATURES'),\n    TARGET_COLNAME => 'CHURNED');\n\nCALL AIHOL.ML.TC_CHURN_MODEL!SHOW_GLOBAL_EVALUATION_METRICS();   -- AUC about 0.72\nCALL AIHOL.ML.TC_CHURN_MODEL!SHOW_FEATURE_IMPORTANCE();\n\nCREATE OR REPLACE TABLE AIHOL.ML.TC_CHURN_SCORES AS\nSELECT SUBSCRIBER_ID, PRODUCT, PRICE_RISE_GBP, AVG_DROPPED_CALLS, MARKETING_CONSENT,\n       AIHOL.ML.TC_CHURN_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(*)):probability:\"True\"::FLOAT AS CHURN_PROBABILITY\n  FROM AIHOL.ML.TC_SUBSCRIBER_FEATURES;\n\n-- the planted mix: poor coverage (4+ dropped calls a month) and a price rise together\nSELECT AVG_DROPPED_CALLS >= 4 AS POOR_COVERAGE, PRICE_RISE_GBP > 0 AS HAD_PRICE_RISE, COUNT(*) AS SUBSCRIBERS,\n       ROUND(AVG(CHURN_PROBABILITY), 2) AS AVG_CHURN_PROBABILITY\n  FROM AIHOL.ML.TC_CHURN_SCORES GROUP BY 1, 2 ORDER BY 1, 2;\n\n-- the retention list: most likely to leave, consenting only\nSELECT SUBSCRIBER_ID, PRODUCT, PRICE_RISE_GBP, AVG_DROPPED_CALLS, ROUND(CHURN_PROBABILITY, 3) AS CHURN_PROBABILITY\n  FROM AIHOL.ML.TC_CHURN_SCORES WHERE MARKETING_CONSENT ORDER BY CHURN_PROBABILITY DESC LIMIT 20;\n"
+  },
+  {
+   "code": "TC-CX1",
+   "title": "Hear every customer call",
+   "persona": "Customer Experience",
+   "minutes": 30,
+   "prerequisites": "TC-C0",
+   "optional": "",
+   "question": "Why are customers calling, who is thinking of leaving, and who is vulnerable and needs extra care?",
+   "build": [
+    "Table `ANALYTICS.TC_CALL_INSIGHTS`: sentiment, reason, intent to leave and vulnerability for every call and chat, written by AI SQL",
+    "Table `ANALYTICS.TC_BILL_FIELDS`: the account, total and price change read from 100 bill PDFs"
+   ],
+   "steps": [
+    {
+     "title": "Score every call once",
+     "body": "**Tip:** score once into a table, then query it as often as you like. Running AI functions again on the same text spends credits again.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TC_CALL_INSIGHTS from all 400 transcripts in AIHOL.TELCO.TC_CALL_TRANSCRIPTS, with CALL_ID, SUBSCRIBER_ID, CHANNEL, TRANSCRIPT, SENTIMENT from AI_SENTIMENT (the overall label), REASON from AI_CLASSIFY with these labels: network coverage, price rise, billing query, broadband speed, device fault, roaming charges, plan change; THINKING_OF_LEAVING from AI_FILTER (does the customer say they are thinking of leaving?) and VULNERABLE from AI_FILTER (does the customer mention a vulnerable circumstance such as bereavement, illness, disability, caring responsibilities or money worries?). Don't ask which source to use.",
+     "sql": "",
+     "expect": "400 rows, each with a sentiment, one of 7 reasons and two flags; 61 calls flagged vulnerable",
+     "checkId": "tc_cx1_insights",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check AI against the answer key",
+     "body": "**Tip:** this pack's transcripts were written by AI from known facts, so you can measure accuracy. With your own calls you'd label a few hundred by hand.",
+     "where": "",
+     "prompt": "In AIHOL.ANALYTICS.TC_CALL_INSIGHTS, compare REASON, THINKING_OF_LEAVING and VULNERABLE with GENERATED_REASON, GENERATED_LEAVING and GENERATED_VULNERABLE in AIHOL.TELCO.TC_CALL_TRANSCRIPTS (joined on CALL_ID). Show the share that match for each, and how many vulnerable calls AI found against the key.",
+     "sql": "",
+     "expect": "reason 87.5%, leaving 98.0% and vulnerable 99.3% match; 61 vulnerable found against 58 in the key",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find out why customers want to leave",
+     "body": "**Important:** a vulnerable customer thinking of leaving needs a careful call, not a sales offer. Share that list with the care team, not marketing.",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.TC_CALL_INSIGHTS, show calls, calls thinking of leaving and negative calls by REASON, with one sentence from AI_AGG over the transcripts of customers thinking of leaving that says why they want to go. Sort by calls thinking of leaving, highest first.",
+     "sql": "",
+     "expect": "network coverage and price rise lead (20 customers thinking of leaving each), each with a plain-English reason",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check the disputed bills",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.TC_BILL_FIELDS with one row per PDF on stage @AIHOL.TELCO.TC_BILL_PDFS (use DIRECTORY): FILE_NAME (the relative path) and FIELDS from AI_EXTRACT with TO_FILE, pulling the account number, the total due in pounds as a number and the annual price change in pounds as a number (0 if none). Then join to AIHOL.TELCO.TC_BILL_KEY on FILE_NAME and TC_BILLS on BILL_ID, and show how many extracted totals match TOTAL_GBP and price changes match PRICE_RISE_GBP.",
+     "sql": "",
+     "expect": "100 bills read; all 100 totals and price changes match billing",
+     "checkId": "tc_cx1_bills",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tc",
+   "track": "Customer Experience",
+   "sqlPath": "industries/tc/modules/tc-cx1_customer_calls/tc-cx1.sql",
+   "sql": "-- TC-CX1 answer key\n-- 1. Score every transcript once with AI SQL\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TC_CALL_INSIGHTS AS\nSELECT CALL_ID, SUBSCRIBER_ID, CHANNEL, TRANSCRIPT,\n       AI_SENTIMENT(TRANSCRIPT):categories[0]:sentiment::VARCHAR AS SENTIMENT,\n       AI_CLASSIFY(TRANSCRIPT, ['network coverage', 'price rise', 'billing query', 'broadband speed',\n                                'device fault', 'roaming charges', 'plan change']):labels[0]::VARCHAR AS REASON,\n       AI_FILTER(PROMPT('Does the customer say they are thinking of leaving Brightwave? {0}', TRANSCRIPT)) AS THINKING_OF_LEAVING,\n       AI_FILTER(PROMPT('Does the customer mention a vulnerable circumstance such as bereavement, illness, disability, caring responsibilities or money worries? {0}', TRANSCRIPT)) AS VULNERABLE\n  FROM AIHOL.TELCO.TC_CALL_TRANSCRIPTS;\n\n-- 2. Accuracy against the facts each transcript was written from\nSELECT ROUND(AVG(IFF(i.REASON = t.GENERATED_REASON, 1, 0)) * 100, 1) AS PCT_REASON_MATCH,\n       ROUND(AVG(IFF(i.THINKING_OF_LEAVING = t.GENERATED_LEAVING, 1, 0)) * 100, 1) AS PCT_LEAVING_MATCH,\n       ROUND(AVG(IFF(i.VULNERABLE = t.GENERATED_VULNERABLE, 1, 0)) * 100, 1) AS PCT_VULNERABLE_MATCH,\n       COUNT_IF(i.VULNERABLE) AS VULNERABLE_FOUND, COUNT_IF(t.GENERATED_VULNERABLE) AS VULNERABLE_KEY\n  FROM AIHOL.ANALYTICS.TC_CALL_INSIGHTS i JOIN AIHOL.TELCO.TC_CALL_TRANSCRIPTS t USING (CALL_ID);\n\n-- 3. Why do customers who want to leave call, and what do they say?\nSELECT REASON, COUNT(*) AS CALLS, COUNT_IF(THINKING_OF_LEAVING) AS THINKING_OF_LEAVING,\n       COUNT_IF(SENTIMENT = 'negative') AS NEGATIVE,\n       AI_AGG(IFF(THINKING_OF_LEAVING, TRANSCRIPT, NULL), 'In one sentence, why are these customers thinking of leaving?') AS WHY_LEAVING\n  FROM AIHOL.ANALYTICS.TC_CALL_INSIGHTS GROUP BY 1 ORDER BY THINKING_OF_LEAVING DESC;\n\n-- 4. Read the bill PDFs and check them against billing\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.TC_BILL_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.TELCO.TC_BILL_PDFS', RELATIVE_PATH),\n                  {'account': 'account number', 'total': 'total due in pounds, number only',\n                   'price_change': 'annual price change in pounds, number only, 0 if none'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.TELCO.TC_BILL_PDFS);\n\nSELECT COUNT(*) AS BILLS,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:total::VARCHAR, 10, 2) - b.TOTAL_GBP) < 0.01) AS TOTAL_MATCHES,\n       COUNT_IF(ABS(TRY_TO_NUMBER(f.FIELDS:response:price_change::VARCHAR, 10, 2) - b.PRICE_RISE_GBP) < 0.01) AS PRICE_CHANGE_MATCHES\n  FROM AIHOL.ANALYTICS.TC_BILL_FIELDS f\n  JOIN AIHOL.TELCO.TC_BILL_KEY k USING (FILE_NAME)\n  JOIN AIHOL.TELCO.TC_BILLS b USING (BILL_ID);\n"
+  },
+  {
+   "code": "TC-AI1",
+   "title": "Build a network assistant",
+   "persona": "AI Builder",
+   "minutes": 35,
+   "prerequisites": "TC-NO1 (the semantic view `ANALYTICS.TC_NETWORK_SV`), or Fast-forward `tc_network_sv`",
+   "optional": "",
+   "question": "Can a regional manager ask how the network is doing, or check one mast, without waiting for the network team?",
+   "build": [
+    "Function `AGENTS.TC_SITE_HEALTH`: one cell site's last 24 hours against its November average, and its outages",
+    "Agent `AGENTS.TC_NETWORK_ASSISTANT`: network questions through `TC_NETWORK_SV`, single sites through the health tool"
+   ],
+   "steps": [
+    {
+     "title": "Start from the network semantic view",
+     "body": "If you did TC-NO1, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Network alerts and semantic view**, then **Run**.\n**Tip:** Fast-forward builds TC-NO1's alerts and semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent a site health tool",
+     "body": "**Tip:** test the function with a literal site ID. Calling it once per row of a table isn't supported for a function like this.",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.TC_SITE_HEALTH(SITE_CODE VARCHAR) returning VARIANT (name the argument SITE_CODE, so it doesn't clash with the SITE_ID column): one site from AIHOL.TELCO.TC_CELL_SITES with its name, region, technology and vendor; its average DROPPED_CALL_RATE_PCT and DL_THROUGHPUT_MBPS from AIHOL.TELCO.TC_NETWORK_KPIS for the last 24 hours (from 30 November 2026) and for all of November; and its number of outages and the latest outage time and cause from AIHOL.TELCO.TC_OUTAGES. Use joins to grouped subqueries, not correlated subqueries. Return an error object when there's no such site. Test it on CS0196.",
+     "sql": "",
+     "expect": "a JSON object for CS0196 (BW-SW-0196, South West, 4G): 0.87% dropped calls in the last 24 hours against 1.18% for November, and one outage on 28 November (overheating)",
+     "checkId": "tc_ai1_tool",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the network assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.TC_NETWORK_ASSISTANT with two tools: NetworkHealth, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.TC_NETWORK_SV, and SiteHealth, the function AIHOL.AGENTS.TC_SITE_HEALTH (input site_code), both on warehouse AIHOL_WH. Instructions: answer briefly, give dropped-call rates as percentages, use NetworkHealth for network questions by region, technology, vendor, cause or day, and SiteHealth when given a site ID starting CS.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "tc_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which region had the highest average dropped call rate in November 2026?\"\n2. Ask: \"How is cell site CS0196 doing, and has it had an outage?\"\n**Important:** the agent answers from the semantic view's definitions, so its numbers match TC-NO1.",
+     "where": "**AI & ML** > **Agents** > **TC_NETWORK_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "North East at 1.36% from NetworkHealth, then CS0196's last 24 hours against November and its overheating outage on 28 November from SiteHealth",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tc",
+   "track": "AI Builder",
+   "sqlPath": "industries/tc/modules/tc-ai1_network_assistant/tc-ai1.sql",
+   "sql": "-- TC-AI1 answer key\n-- 1. A tool that reports one site's health: last 24 hours against its November average, and its outages\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.TC_SITE_HEALTH(SITE_CODE VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one cell site, its last 24 hours against its November average, and its outages'\nAS\n$$\n    SELECT COALESCE(ARRAY_AGG(OBJECT_CONSTRUCT(\n               'site_id', s.SITE_ID, 'site_name', s.SITE_NAME, 'region', s.REGION, 'technology', s.TECHNOLOGY,\n               'vendor', s.VENDOR,\n               'dropped_call_rate_last_24h', k.DCR_24H, 'dropped_call_rate_november', k.DCR_MONTH,\n               'throughput_mbps_last_24h', k.TP_24H, 'throughput_mbps_november', k.TP_MONTH,\n               'outages_in_november', COALESCE(o.OUTAGES, 0), 'last_outage', o.LAST_OUTAGE))[0],\n             OBJECT_CONSTRUCT('error', 'No cell site with ID ' || SITE_CODE))\n      FROM AIHOL.TELCO.TC_CELL_SITES s\n      JOIN (SELECT SITE_ID,\n                   ROUND(AVG(IFF(HOUR_TS >= '2026-11-30', DROPPED_CALL_RATE_PCT, NULL)), 2) AS DCR_24H,\n                   ROUND(AVG(DROPPED_CALL_RATE_PCT), 2) AS DCR_MONTH,\n                   ROUND(AVG(IFF(HOUR_TS >= '2026-11-30', DL_THROUGHPUT_MBPS, NULL)), 1) AS TP_24H,\n                   ROUND(AVG(DL_THROUGHPUT_MBPS), 1) AS TP_MONTH\n              FROM AIHOL.TELCO.TC_NETWORK_KPIS GROUP BY 1) k USING (SITE_ID)\n      LEFT JOIN (SELECT SITE_ID, COUNT(*) AS OUTAGES,\n                        MAX(STARTED_AT)::VARCHAR || ' (' || MAX_BY(CAUSE, STARTED_AT) || ')' AS LAST_OUTAGE\n                   FROM AIHOL.TELCO.TC_OUTAGES GROUP BY 1) o ON o.SITE_ID = s.SITE_ID\n     WHERE s.SITE_ID = UPPER(SITE_CODE)\n$$;\n\n-- CS0196 had the latest outage of the month (overheating, 28 November)\nSELECT AIHOL.AGENTS.TC_SITE_HEALTH('CS0196') AS HEALTH;\n\n-- 2. The agent: network questions through the semantic view, single sites through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.TC_NETWORK_ASSISTANT\n  COMMENT = 'Agentic HOL - telco network assistant (TC-AI1)'\n  PROFILE = '{\"display_name\": \"Network Assistant\", \"color\": \"purple\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You help Brightwave Telecom's network operations and regional managers. Be brief, give\n      dropped-call rates as percentages, and say which region, site or day a figure is for.\n    orchestration: >\n      For dropped calls, throughput, latency, availability, call attempts or outages by region,\n      technology, vendor, site type, cause or day, use NetworkHealth.\n      If the user gives a cell site ID (CS followed by four digits), call SiteHealth.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: NetworkHealth\n        description: Brightwave network KPIs for November 2026 (dropped-call rate, throughput, latency, availability, call attempts) and outages (count, customers affected, cause) by region, technology, vendor, site type and day.\n    - tool_spec:\n        type: generic\n        name: SiteHealth\n        description: Returns one cell site by ID with its last 24 hours against its November average, and its outages.\n        input_schema:\n          type: object\n          properties:\n            site_code:\n              type: string\n              description: The cell site ID, e.g. CS0123\n          required: [site_code]\n  tool_resources:\n    NetworkHealth:\n      semantic_view: AIHOL.ANALYTICS.TC_NETWORK_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    SiteHealth:\n      type: function\n      identifier: AIHOL.AGENTS.TC_SITE_HEALTH\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "TC-GOV1",
+   "title": "Protect subscriber data, respect consent",
+   "persona": "Governance",
+   "minutes": 25,
+   "prerequisites": "TC-C0",
+   "optional": "",
+   "question": "Can analysts work with subscriber data without seeing personal details, and can marketing only ever reach customers who said yes?",
+   "build": [
+    "Table `GOVERNANCE.TC_SUBSCRIBERS`: your governed copy of the subscribers",
+    "Masking policies `GOVERNANCE.TC_MASK_CONTACT` (email, phone, address) and `GOVERNANCE.TC_MASK_DOB` (birthday to year)",
+    "Row access policy `GOVERNANCE.TC_CONSENTED_ONLY`: only consenting subscribers are visible outside the admin role"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.TC_SUBSCRIBERS as a copy of AIHOL.TELCO.TC_SUBSCRIBERS, and tell me which columns hold personal data.",
+     "sql": "",
+     "expect": "20,000 rows; FIRST_NAME, LAST_NAME, EMAIL, PHONE, ADDRESS, CITY, POSTCODE and DATE_OF_BIRTH flagged as personal data",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask personal details",
+     "body": "**Tip:** masking the birthday to the year keeps age bands useful for analysis without exposing the date.",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.TC_MASK_CONTACT for strings that shows the value only when the role AIHOL_ADMIN is in the session and '*** masked ***' otherwise, and apply it to EMAIL, PHONE and ADDRESS on AIHOL.GOVERNANCE.TC_SUBSCRIBERS. Then create the masking policy AIHOL.GOVERNANCE.TC_MASK_DOB for dates that shows the full date to AIHOL_ADMIN and only 1 January of the birth year to anyone else, and apply it to DATE_OF_BIRTH.",
+     "sql": "",
+     "expect": "both policies created and set on four columns",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Only reach customers who said yes",
+     "body": "**Important:** the policies travel with the table: Analyst, agents and dashboards built on it inherit them.",
+     "where": "",
+     "prompt": "Create the row access policy AIHOL.GOVERNANCE.TC_CONSENTED_ONLY on a BOOLEAN that lets AIHOL_ADMIN see every row and any other role only rows where it's TRUE, and add it to AIHOL.GOVERNANCE.TC_SUBSCRIBERS on MARKETING_CONSENT. Then, with secondary roles off, switch to the role AIHOL_RESTRICTED, count the rows and show 5 subscribers with EMAIL, PHONE and DATE_OF_BIRTH.",
+     "sql": "",
+     "expect": "as AIHOL_RESTRICTED, 12,848 consenting subscribers (64%), every email and phone masked and birthdays shown as 1 January",
+     "checkId": "tc_gov1_policies",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "tc",
+   "track": "Governance",
+   "sqlPath": "industries/tc/modules/tc-gov1_protect_subscribers/tc-gov1.sql",
+   "sql": "-- TC-GOV1 answer key: a governed copy of the subscribers table with personal data masked by role,\n-- and marketing limited to subscribers who consented\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.TC_SUBSCRIBERS AS SELECT * FROM AIHOL.TELCO.TC_SUBSCRIBERS;\n\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_CONTACT AS (val STRING) RETURNS STRING ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE '*** masked ***' END;\nALTER TABLE AIHOL.GOVERNANCE.TC_SUBSCRIBERS MODIFY\n    COLUMN EMAIL SET MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_CONTACT,\n    COLUMN PHONE SET MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_CONTACT,\n    COLUMN ADDRESS SET MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_CONTACT;\n\n-- analysts keep the age band, not the birthday\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_DOB AS (val DATE) RETURNS DATE ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE DATE_TRUNC('year', val) END;\nALTER TABLE AIHOL.GOVERNANCE.TC_SUBSCRIBERS MODIFY COLUMN DATE_OF_BIRTH SET MASKING POLICY AIHOL.GOVERNANCE.TC_MASK_DOB;\n\n-- marketing only sees subscribers who said yes\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.TC_CONSENTED_ONLY AS (consent BOOLEAN) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR consent;\nALTER TABLE AIHOL.GOVERNANCE.TC_SUBSCRIBERS ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.TC_CONSENTED_ONLY ON (MARKETING_CONSENT);\n\n-- what the restricted role sees\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT COUNT(*) AS VISIBLE_SUBSCRIBERS FROM AIHOL.GOVERNANCE.TC_SUBSCRIBERS;\nSELECT SUBSCRIBER_ID, EMAIL, PHONE, DATE_OF_BIRTH, MARKETING_CONSENT FROM AIHOL.GOVERNANCE.TC_SUBSCRIBERS LIMIT 5;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "tc network sv",
+   "industry": "tc",
+   "sqlPath": "industries/tc/catchup/tc_network_sv.sql",
+   "sql": "-- =====================================================\n-- TELCO PACK - CATCH-UP SCRIPT\n-- NETWORK ALERTS AND NETWORK HEALTH SEMANTIC VIEW (what TC-NO1 builds)\n-- Run by the Fast-forward button when an attendee skipped TC-NO1 and needs TC_NETWORK_SV (TC-AI1).\n-- Safe to re-run. Keep in step with modules/tc-no1_degrading_sites/tc-no1.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 2, 'Flagging cell sites whose dropped calls are climbing');\nCREATE OR REPLACE TABLE {{ LAB_DB }}.ANALYTICS.TC_SITE_ALERTS AS\nWITH b AS (\n    SELECT SITE_ID, HOUR_TS, DROPPED_CALL_RATE_PCT,\n           AVG(DROPPED_CALL_RATE_PCT)    OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS BASELINE_PCT,\n           STDDEV(DROPPED_CALL_RATE_PCT) OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS BASELINE_SD,\n           COUNT(DROPPED_CALL_RATE_PCT)  OVER (PARTITION BY SITE_ID ORDER BY HOUR_TS ROWS BETWEEN 168 PRECEDING AND 1 PRECEDING) AS HISTORY_HOURS\n      FROM AIHOL.TELCO.TC_NETWORK_KPIS\n)\nSELECT SITE_ID, HOUR_TS, DROPPED_CALL_RATE_PCT, ROUND(BASELINE_PCT, 2) AS BASELINE_PCT,\n       ROUND((DROPPED_CALL_RATE_PCT - BASELINE_PCT) / NULLIF(BASELINE_SD, 0), 1) AS Z_SCORE\n  FROM b\n WHERE HISTORY_HOURS >= 24 AND DROPPED_CALL_RATE_PCT > BASELINE_PCT + 3 * BASELINE_SD;\n\nCALL AIHOL.LAB.CATCHUP_STEP(2, 2, 'Building the network health semantic view');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.TC_NETWORK_SV\n  TABLES (\n    kpis AS AIHOL.TELCO.TC_NETWORK_KPIS PRIMARY KEY (SITE_ID, HOUR_TS) WITH SYNONYMS = ('network performance', 'hourly KPIs') COMMENT = 'One row per cell site per hour, November 2026',\n    sites AS AIHOL.TELCO.TC_CELL_SITES PRIMARY KEY (SITE_ID) WITH SYNONYMS = ('cell sites', 'masts', 'cells') COMMENT = 'One row per cell site',\n    outages AS AIHOL.TELCO.TC_OUTAGES PRIMARY KEY (OUTAGE_ID) WITH SYNONYMS = ('incidents', 'site outages') COMMENT = 'One row per site outage'\n  )\n  RELATIONSHIPS (\n    kpi_site AS kpis (SITE_ID) REFERENCES sites,\n    outage_site AS outages (SITE_ID) REFERENCES sites\n  )\n  FACTS (\n    kpis.dropped_call_rate_pct AS DROPPED_CALL_RATE_PCT,\n    kpis.dl_throughput_mbps AS DL_THROUGHPUT_MBPS\n  )\n  DIMENSIONS (\n    sites.site_id AS SITE_ID, sites.region AS REGION, sites.technology AS TECHNOLOGY, sites.vendor AS VENDOR, sites.site_type AS SITE_TYPE,\n    kpis.kpi_day AS HOUR_TS::DATE WITH SYNONYMS = ('date', 'day'),\n    outages.cause AS CAUSE, outages.outage_day AS STARTED_AT::DATE\n  )\n  METRICS (\n    kpis.avg_dropped_call_rate AS AVG(DROPPED_CALL_RATE_PCT) WITH SYNONYMS = ('dropped call rate', 'DCR', 'call drops'),\n    kpis.avg_throughput_mbps AS AVG(DL_THROUGHPUT_MBPS) WITH SYNONYMS = ('download speed', 'throughput'),\n    kpis.avg_latency_ms AS AVG(LATENCY_MS) WITH SYNONYMS = ('latency'),\n    kpis.avg_availability_pct AS AVG(AVAILABILITY_PCT) WITH SYNONYMS = ('availability', 'uptime'),\n    kpis.call_attempts AS SUM(CALL_ATTEMPTS),\n    outages.outage_count AS COUNT(OUTAGE_ID) WITH SYNONYMS = ('number of outages'),\n    outages.total_customers_affected AS SUM(CUSTOMERS_AFFECTED) WITH SYNONYMS = ('customers affected')\n  )\n  COMMENT = 'Brightwave network health: one definition of dropped calls, throughput, availability and outages (TC-NO1)';\n",
+   "id": "tc_network_sv",
+   "label": "Network alerts and semantic view",
+   "detail": "TC_SITE_ALERTS and TC_NETWORK_SV, what TC-NO1 builds (about 10 seconds)",
+   "modules": [
+    "TC-NO1"
+   ]
+  }
+ ],
+ "checks": {
+  "TC-NO1": [
+   {
+    "id": "tc_no1_alerts",
+    "label": "Degrading sites flagged in TC_SITE_ALERTS, ahead of their outages",
+    "sql": "SELECT COUNT(DISTINCT a.SITE_ID) >= 20 AND COUNT(DISTINCT o.OUTAGE_ID) >= 20 AS OK,\n              COUNT(DISTINCT a.SITE_ID) || ' sites flagged, ' || COUNT(DISTINCT o.OUTAGE_ID) || ' outages warned up to 72 hours ahead' AS DETAIL\n            FROM AIHOL.ANALYTICS.TC_SITE_ALERTS a\n            LEFT JOIN AIHOL.TELCO.TC_OUTAGES o\n              ON o.SITE_ID = a.SITE_ID AND a.HOUR_TS BETWEEN DATEADD(hour, -72, o.STARTED_AT) AND o.STARTED_AT",
+    "hint": "Paste the alerts prompt: one row per SITE_ID and HOUR_TS where the dropped-call rate is more than 3 standard deviations above that site's previous 7 days."
+   },
+   {
+    "id": "tc_no1_semantic_view",
+    "label": "Semantic view TC_NETWORK_SV answers dropped calls by region",
+    "sql": "SELECT COUNT(*) = 10 AS OK, COUNT(*) || ' regions returned' AS DETAIL FROM SEMANTIC_VIEW(\n              AIHOL.ANALYTICS.TC_NETWORK_SV DIMENSIONS sites.region METRICS kpis.avg_dropped_call_rate)",
+    "hint": "Keep the logical names from the prompt: table sites with dimension region, table kpis with metric avg_dropped_call_rate."
+   }
+  ],
+  "TC-DS1": [
+   {
+    "id": "tc_ds1_features",
+    "label": "Subscriber features built, with churners labelled",
+    "sql": "SELECT COUNT(*) >= 19000 AND COUNT_IF(CHURNED) BETWEEN 1500 AND 3500 AS OK,\n              COUNT(*) || ' subscribers, ' || COUNT_IF(CHURNED) || ' churned' AS DETAIL\n            FROM AIHOL.ML.TC_SUBSCRIBER_FEATURES",
+    "hint": "Paste the features prompt; one row per SUBSCRIBER_ID with CHURNED from AIHOL.TELCO.TC_SUBSCRIBERS."
+   },
+   {
+    "id": "tc_ds1_scored",
+    "label": "Every subscriber has a churn probability",
+    "sql": "SELECT COUNT(*) >= 19000 AND COUNT(CHURN_PROBABILITY) = COUNT(*) AS OK, COUNT(*) || ' subscribers scored' AS DETAIL\n            FROM AIHOL.ML.TC_CHURN_SCORES",
+    "hint": "Train TC_CHURN_MODEL, then paste the scoring prompt."
+   }
+  ],
+  "TC-CX1": [
+   {
+    "id": "tc_cx1_insights",
+    "label": "Every call scored in TC_CALL_INSIGHTS",
+    "sql": "SELECT COUNT(*) >= 400 AND COUNT(REASON) >= 400 AND COUNT_IF(VULNERABLE) > 0 AS OK,\n              COUNT(*) || ' calls, ' || COUNT(DISTINCT REASON) || ' reasons, ' || COUNT_IF(VULNERABLE) || ' vulnerable' AS DETAIL\n            FROM AIHOL.ANALYTICS.TC_CALL_INSIGHTS",
+    "hint": "Paste the scoring prompt: the table needs SENTIMENT, REASON, THINKING_OF_LEAVING and VULNERABLE for all 400 calls."
+   },
+   {
+    "id": "tc_cx1_bills",
+    "label": "Bill PDFs read into TC_BILL_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' bills read' AS DETAIL FROM AIHOL.ANALYTICS.TC_BILL_FIELDS",
+    "hint": "Paste the bills prompt: one row per PDF on @AIHOL.TELCO.TC_BILL_PDFS."
+   }
+  ],
+  "TC-AI1": [
+   {
+    "id": "tc_ai1_tool",
+    "label": "Function TC_SITE_HEALTH returns a site",
+    "sql": "SELECT AIHOL.AGENTS.TC_SITE_HEALTH('CS0196'):site_id::VARCHAR = 'CS0196' AS OK,\n              COALESCE(AIHOL.AGENTS.TC_SITE_HEALTH('CS0196'):site_name::VARCHAR, 'no site returned') AS DETAIL",
+    "hint": "Paste the function prompt; name the argument SITE_CODE so it doesn't clash with the SITE_ID column."
+   },
+   {
+    "id": "tc_ai1_agent",
+    "label": "Agent TC_NETWORK_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'TC_NETWORK_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'TC_NETWORK_ASSISTANT found', 'TC_NETWORK_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish TC-NO1 (the semantic view) or press Fast-forward, then paste the agent prompt."
+   }
+  ],
+  "TC-GOV1": [
+   {
+    "id": "tc_gov1_policies",
+    "label": "Masking and row access policies protect TC_SUBSCRIBERS",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 3 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n              COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n            FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.TC_SUBSCRIBERS', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the masking prompt (email, phone, address and date of birth) and the consent prompt."
+   }
+  ]
+ },
+ "prereqs": {
+  "TC-AI1": [
+   {
+    "id": "tc_ai1_needs_sv",
+    "label": "TC-NO1's semantic view TC_NETWORK_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'TC_NETWORK_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'TC_NETWORK_SV found', 'TC_NETWORK_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish TC-NO1 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "tc-prevent-outages",
+   "title": "Fix cell sites before customers notice",
+   "business": "Network",
+   "question": "Which cell sites are degrading towards an outage, and can the network team ask about them in plain English?",
+   "outcome": "An alert for every site whose dropped calls climb against its own baseline, about 2.5 days before it fails, and a network assistant that answers on one definition of network health.",
+   "roles": [
+    "Network Operations",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "TC-C0",
+     "why": "See the sites, hourly KPIs and outages together."
+    },
+    {
+     "code": "TC-NO1",
+     "why": "Flag degrading sites, measure the warning they give and define network health once."
+    },
+    {
+     "code": "TC-AI1",
+     "why": "Build an agent on the semantic view with a site health tool."
+    }
+   ],
+   "demo": {
+    "stop": "signal-buildup"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "tc"
+  },
+  {
+   "id": "tc-stop-churn",
+   "title": "Keep the customers about to leave",
+   "business": "Consumer",
+   "question": "Which subscribers are about to leave, why, and which of them can we legally contact?",
+   "outcome": "A churn probability for every subscriber, the poor-coverage and price-rise mix that drives it, and a retention list limited to customers who consented.",
+   "roles": [
+    "Data Scientist",
+    "Governance"
+   ],
+   "steps": [
+    {
+     "code": "TC-C0",
+     "why": "Understand subscribers, plans, usage and churn."
+    },
+    {
+     "code": "TC-DS1",
+     "why": "Build features, train a classification model and score every subscriber."
+    },
+    {
+     "code": "TC-GOV1",
+     "why": "Make sure only consenting customers ever reach the retention list."
+    }
+   ],
+   "demo": {
+    "stop": "churn-mix"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "tc"
+  },
+  {
+   "id": "tc-voice-of-customer",
+   "title": "Hear every call, look after vulnerable customers",
+   "business": "Every business",
+   "question": "Why are customers calling, who is thinking of leaving, and who needs extra care?",
+   "outcome": "Every call scored for sentiment, reason, intent to leave and vulnerability with AI SQL, and disputed bills checked against billing.",
+   "roles": [
+    "Customer Experience"
+   ],
+   "steps": [
+    {
+     "code": "TC-C0",
+     "why": "See the transcripts beside the tickets and subscribers they belong to."
+    },
+    {
+     "code": "TC-CX1",
+     "why": "Score every call once with AI SQL and read the bill PDFs."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "tc"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Network",
+      "detail": "400 cell sites, 288,000 hourly KPIs, 36 outages",
+      "modules": [
+       "TC-C0",
+       "TC-NO1"
+      ]
+     },
+     {
+      "name": "Subscribers",
+      "detail": "20,000 synthetic customers, usage, bills, tickets",
+      "modules": [
+       "TC-C0",
+       "TC-DS1"
+      ]
+     },
+     {
+      "name": "Calls and bills",
+      "detail": "AI-written transcripts, bill PDFs",
+      "modules": [
+       "TC-CX1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "Signals in KPIs and conversations",
+    "items": [
+     {
+      "name": "Site alerts",
+      "detail": "dropped calls climbing against each site's own baseline",
+      "modules": [
+       "TC-NO1"
+      ]
+     },
+     {
+      "name": "Call insights",
+      "detail": "sentiment, reason, leaving and vulnerability per call",
+      "modules": [
+       "TC-CX1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition, one score",
+    "items": [
+     {
+      "name": "Network semantic view",
+      "detail": "dropped calls, availability, outages by region",
+      "modules": [
+       "TC-NO1"
+      ]
+     },
+     {
+      "name": "Churn scores",
+      "detail": "a model scores who is about to leave",
+      "modules": [
+       "TC-DS1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for network and retention teams",
+    "items": [
+     {
+      "name": "Network assistant agent",
+      "detail": "network questions and site health in plain English",
+      "modules": [
+       "TC-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Subscriber data protected by role",
+   "icon": "ShieldCheck",
+   "detail": "contact details and birthdays masked, consent respected for marketing",
+   "modules": [
+    "TC-GOV1"
+   ]
+  },
+  "intro": "Brightwave Telecom's network, subscribers and customer conversations are generated in the account at install, then every persona works from one governed copy: network operations, data scientists, customer experience, AI builders and governance.",
+  "points": [
+   {
+    "title": "The network and the customer in one place",
+    "body": "Cell-site KPIs join to subscribers on their home site, so a dropped call is linked to the customer who might leave."
+   },
+   {
+    "title": "Catch the outage before it happens",
+    "body": "Hourly KPIs show sites degrading days before they fail, so engineers can be sent before customers notice."
+   },
+   {
+    "title": "Conversations are just more data",
+    "body": "Call transcripts and bill PDFs sit beside the tables and are read with AI SQL, not exported to another tool."
+   },
+   {
+    "title": "One definition of network health",
+    "body": "The semantic view defines dropped calls, availability and outages once for Analyst, agents and dashboards."
+   },
+   {
+    "title": "Subscriber data is protected where it lives",
+    "body": "Contact details and birthdays are masked by role, and marketing only sees customers who consented."
+   }
+  ]
+ },
+ "pathways": {
+  "Network Operations": {
+   "blurb": "Spot the cell sites that are about to fail from their own KPIs, and give the business one definition of network health.",
+   "modules": [
+    "TC-C0",
+    "TC-NO1"
+   ]
+  },
+  "Data Scientist": {
+   "blurb": "Find the subscribers about to leave, and show the mix of poor coverage and price rises that gives them away.",
+   "modules": [
+    "TC-C0",
+    "TC-DS1"
+   ]
+  },
+  "Customer Experience": {
+   "blurb": "Read every call for sentiment, reason, intent to leave and vulnerability, and check disputed bills with AI.",
+   "modules": [
+    "TC-C0",
+    "TC-CX1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a network assistant that answers network questions and reports on any cell site, on the same governed data.",
+   "modules": [
+    "TC-C0",
+    "TC-NO1",
+    "TC-AI1"
+   ]
+  },
+  "Governance": {
+   "blurb": "Let analysts work with subscriber data without seeing personal details, and prove marketing only reaches customers who consented.",
+   "modules": [
+    "TC-C0",
+    "TC-GOV1"
+   ]
+  }
+ }
+}
